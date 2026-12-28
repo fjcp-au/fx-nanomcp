@@ -1,0 +1,10 @@
+#
+# This is the *microspace-level* config for *fx-microharness* (MICA) working on *fx-nanomcp*
+#
+format  = "fx-microspace-config"
+version = 2
+
+[mail]
+# This microspace's mail, in .microspace/mail/: set up by `fx-macromail init` or `migrate`, and read by the mover at each start and restart.
+# The address other microspaces send to: lowercase letters and digits only.
+address = "nmcp"

@@ -1,0 +1,21 @@
+[package]
+name                   = "nanomcp"
+description            = "fx-nanomcp: the stdio-to-Unix-socket MCP relay Claude Code spawns inside microclaude's sandbox"
+version.workspace      = true
+license.workspace      = true
+rust-version.workspace = true
+edition.workspace      = true
+
+[[bin]]
+name = "fx-nanomcp"
+path = "src/main.rs"
+
+[dependencies]
+lexopt            = { workspace = true }
+microprotocol     = { workspace = true }
+microprotocol-log = { workspace = true }
+serde_json        = { workspace = true }
+tracing           = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

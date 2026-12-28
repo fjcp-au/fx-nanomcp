@@ -1,0 +1,12 @@
+# the release gate's profile: bound every test so a hang is named and killed, not awaited
+[profile.ci]
+slow-timeout   = { period = "30s", terminate-after = 4 }
+fail-fast      = false
+failure-output = "immediate-final"
+
+# The inside and outside profiles partition the tests (the release gate checks that none falls between them).
+# Every test here runs inside the sandbox: the end-to-end tests serve a Unix socket in a tempdir
+# under $TMPDIR (tmp/), so nothing must run outside it and no outside profile exists.
+[profile.inside]
+inherits       = "ci"
+default-filter = "all()"

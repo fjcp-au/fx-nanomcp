@@ -1,0 +1,8 @@
+[build]
+rustflags = ["-D", "warnings"]
+# tmp/ is gitignored; a sandboxed first build needs it to exist, so create it once with mkdir
+target-dir = "tmp/target"
+
+[env]
+# xcrun's default lookup cache in /var/folders/ is denied by the sandbox; keep it in tmp/ instead
+xcrun_db = { value = "tmp/xcrun_db", relative = true }

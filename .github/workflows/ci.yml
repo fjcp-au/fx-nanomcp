@@ -1,0 +1,28 @@
+name: ci
+
+# Started by hand only (Actions tab, "Run workflow"); never on a push or a pull request.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rewrite the file:// pin to the public repo
+        run: git config --global url."https://github.com/fjcp-au/".insteadOf "file:///Users/felix/Development/fx-agents/"
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: taiki-e/install-action@nextest
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            tmp/target
+          key: cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+      - run: mkdir -p tmp
+      - name: Test
+        run: cargo nextest run --workspace --locked --profile ci

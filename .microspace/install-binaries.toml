@@ -1,0 +1,3 @@
+# The install facts for this repo; the script is the global reported install-binaries
+crates = ["crates/nanomcp"]
+note   = "fx-nanomcp installed --- restart any running session to pick it up"

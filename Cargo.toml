@@ -1,0 +1,33 @@
+[workspace]
+resolver = "2"
+members  = [ "crates/nanomcp" ]
+
+
+[workspace.package]
+version      = "1.64.4"
+repository   = "https://github.com/fjcp-au/fx-nanomcp"
+license      = "MIT"
+rust-version = "1.87"
+edition      = "2021"
+
+
+[workspace.dependencies]
+lexopt            = "0.3"
+microprotocol     = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
+microprotocol-log = { git = "file:///Users/felix/Development/fx-agents/fx-microprotocol", tag = "v8.59.2" }
+serde_json        = { version = "1", features = ["preserve_order"] }
+tempfile          = "3"
+tracing           = "0.1"
+
+
+[profile.dev]
+debug = "line-tables-only"
+
+
+[profile.dev.package."*"]
+debug = false
+
+
+[profile.release]
+lto   = "thin"
+strip = true
